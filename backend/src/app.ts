@@ -1,5 +1,6 @@
 import express from "express";
 import helmet from "helmet";
+import { pool } from "./db/pool.ts";
 
 const app = express();
 
@@ -13,6 +14,15 @@ app.get("/api/health", (_req, res) => {
   res.status(200).json({
     status: "ok",
   });
+});
+
+app.get("/api/ready", async (_req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.status(200).json({ status: "ready" });
+  } catch {
+    res.status(503).json({ status: "unavailable" });
+  }
 });
 
 app.use((req, res) => {
