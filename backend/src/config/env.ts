@@ -13,6 +13,21 @@ const envSchema = z.object({
   }),
   DATABASE_POOL_MIN: z.coerce.number().min(0).default(2),
   DATABASE_POOL_MAX: z.coerce.number().positive().default(10),
+  SMTP_HOST: z.string().min(1),
+
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535),
+
+  SMTP_SECURE: z.stringbool(),
+
+  SMTP_FROM: z.string().min(1),
+
+  SMTP_USER: z.string().min(1).optional(),
+
+  SMTP_PASSWORD: z.string().min(1).optional(),
+
+  APP_URL: z.url({
+    protocol: /^https?$/,
+  }),
 });
 
 const result = envSchema.safeParse(process.env);
