@@ -48,8 +48,16 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return;
   }
 
+  // Handle large requests error
+  if (typeof err === "object" && err !== null && "type" in err && err.type === "entity.too.large") {
+    res.status(413).json({
+      error: "Request body too large",
+    });
+    return;
+  }
+
   // Unexpected errors
-  console.error(err);
+  console.error("Unexpected request error");
 
   res.status(500).json({
     error: "Internal server error",
