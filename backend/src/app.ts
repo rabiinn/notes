@@ -1,6 +1,8 @@
 import express from "express";
 import helmet from "helmet";
 import { pool } from "./db/pool.ts";
+import { authRouter } from "./modules/auth/auth.routes.ts";
+import { errorHandler } from "./middleware/errorHandler.ts";
 
 const app = express();
 
@@ -30,5 +32,7 @@ app.use((req, res) => {
     message: "Endpoint not found",
   });
 });
+
+app.use(errorHandler);
 
 export default app;
