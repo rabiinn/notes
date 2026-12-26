@@ -5,10 +5,10 @@ import type { RegistrationInput } from "./auth.schema.ts";
 import { hashPassword } from "./password.ts";
 import { generateVerificationToken } from "./verification-token.ts";
 import { sendVerificationEmail } from "./auth.email.ts";
+import { AppError } from "../../errors/AppError.ts";
 
 export async function registerUser(input: RegistrationInput): Promise<void> {
   const passwordHash = await hashPassword(input.password);
-
   const verification = generateVerificationToken();
 
   await db.transaction(async (tx) => {
@@ -24,7 +24,7 @@ export async function registerUser(input: RegistrationInput): Promise<void> {
       });
 
     if (!user) {
-      throw new Error("User creation failed");
+      throw new AppError(500, "User creation failed");
     }
 
     await tx.insert(emailVerificationTokens).values({
