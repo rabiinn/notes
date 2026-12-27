@@ -27,6 +27,8 @@ app.get("/api/ready", async (_req, res) => {
   }
 });
 
+app.use("/api/auth", authRouter);
+
 app.use((req, res) => {
   res.json({
     message: "Endpoint not found",
