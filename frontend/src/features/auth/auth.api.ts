@@ -4,6 +4,9 @@ import type { RegistrationInput } from "./auth.schema";
 type RegistrationResponse = {
   message: string;
 };
+type EmailVerificationResponse = {
+  message: string;
+};
 
 export function registerUser(input: RegistrationInput): Promise<RegistrationResponse> {
   return api<RegistrationResponse>("/auth/register", {
@@ -12,5 +15,15 @@ export function registerUser(input: RegistrationInput): Promise<RegistrationResp
       "Content-Type": "application/json",
     },
     body: JSON.stringify(input),
+  });
+}
+
+export function verifyEmail(token: string): Promise<EmailVerificationResponse> {
+  return api<EmailVerificationResponse>("/auth/verify-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ token }),
   });
 }
