@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { registrationSchema, emailVerificationSchema } from "./auth.schema.ts";
-import { registerUser, verifyEmail } from "./auth.service.ts";
+import { registrationSchema, emailVerificationSchema, resendVerificationSchema } from "./auth.schema.ts";
+import { registerUser, verifyEmail, resendVerificationEmail } from "./auth.service.ts";
 
 export async function register(req: Request, res: Response): Promise<void> {
   const input = registrationSchema.parse(req.body);
@@ -19,5 +19,15 @@ export async function verify(req: Request, res: Response): Promise<void> {
 
   res.status(200).json({
     message: "Email verified successfully",
+  });
+}
+
+export async function resendVerification(req: Request, res: Response): Promise<void> {
+  const { email } = resendVerificationSchema.parse(req.body);
+
+  await resendVerificationEmail(email);
+
+  res.status(202).json({
+    message: "If an unverified account exists, a verification email will be sent.",
   });
 }

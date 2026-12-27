@@ -35,5 +35,10 @@ export const emailVerificationSchema = z.strictObject({
   token: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
+export const resendVerificationSchema = z.strictObject({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+});
+
 export type EmailVerificationInput = z.infer<typeof emailVerificationSchema>;
 export type RegistrationInput = z.infer<typeof registrationSchema>;
+export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;

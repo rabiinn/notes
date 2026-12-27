@@ -73,3 +73,33 @@ export async function verifyEmail(token: string): Promise<void> {
     }
   });
 }
+
+export async function resendVerificationEmail(email: string): Promise<void> {
+  const verification = generateVerificationToken();
+
+  const [updatedToken] = await db
+    .update(emailVerificationTokens)
+    .set({
+      tokenHash: verification.tokenHash,
+      expiresAt: verification.expiresAt,
+      createdAt: new Date(),
+    })
+    .where(
+      eq(
+        emailVerificationTokens.userId,
+        db
+          .select({ id: users.id })
+          .from(users)
+          .where(and(eq(users.email, email), isNull(users.emailVerifiedAt))),
+      ),
+    )
+    .returning({
+      userId: emailVerificationTokens.userId,
+    });
+
+  if (!updatedToken) {
+    return;
+  }
+
+  await sendVerificationEmail(email, verification.token);
+}
