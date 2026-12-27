@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import RegisterPage from "./features/auth/pages/RegisterPage";
+import VerifyEmailPage from "./features/auth/pages/VerifyEmailPage";
 
 function App() {
   return (
@@ -10,7 +11,7 @@ function App() {
 
       <Route path="/register" element={<RegisterPage />} />
 
-      <Route path="/verify-email" element={<h1>Verify Email</h1>} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
 
       <Route path="/notes" element={<h1>Notes</h1>} />
 
