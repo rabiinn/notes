@@ -66,6 +66,13 @@ export default function RegisterPage() {
               Registration successful. Please check your email to verify your account.
             </p>
 
+            <p className="text-sm text-gray-600">
+              Didn't receive the email?{" "}
+              <Link to="/resend-verification" className="text-blue-600 underline">
+                Request a new verification link
+              </Link>
+            </p>
+
             <Link to="/login" className="text-blue-600 underline">
               Go to login
             </Link>

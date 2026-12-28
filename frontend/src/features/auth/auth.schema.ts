@@ -34,4 +34,8 @@ export const registrationSchema = z
     }
   });
 
+export const resendVerificationSchema = z.strictObject({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+});
 export type RegistrationInput = z.infer<typeof registrationSchema>;
+export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;

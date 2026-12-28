@@ -69,9 +69,20 @@ export default function VerifyEmailPage() {
           </>
         )}
 
-        <Link to="/login" className="text-blue-600 underline">
-          {success ? "Go to login" : "Back to login"}
-        </Link>
+        <div className="space-y-3 text-sm">
+          {!success && (
+            <p>
+              Didn't receive an email or has your link expired?{" "}
+              <Link to="/resend-verification" className="text-blue-600 underline">
+                Request a new verification link
+              </Link>
+            </p>
+          )}
+
+          <Link to="/login" className="text-blue-600 underline">
+            {success ? "Go to login" : "Back to login"}
+          </Link>
+        </div>
       </div>
     </main>
   );
