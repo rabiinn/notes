@@ -1,5 +1,18 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import { z } from "zod";
+
+const nodeEnv = process.env.NODE_ENV ?? "development";
+
+if (nodeEnv !== "production") {
+  const result = dotenv.config({
+    path: `.env.${nodeEnv}`,
+    override: nodeEnv === "test",
+  });
+
+  if (nodeEnv === "test" && result.error) {
+    throw new Error("Failed to load test environment configuration");
+  }
+}
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
